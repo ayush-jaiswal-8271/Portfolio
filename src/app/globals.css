@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Refined muted palette */
+  --color-primary: #6366F1;
+  --color-secondary: #7DD3FC;
+  --color-accent: #C084FC;
+
+  /* Deep, rich dark backgrounds */
+  --color-bg-dark: #080C14;
+  --color-surface-dark: #0D1525;
+  --color-surface-alt: #101828;
+  --color-border-dark: #1E293B;
+
+  /* Light mode */
+  --color-bg-light: #E5E7EB;
+  --color-surface-light: #FFFFFF;
+  --color-surface-alt-light: #F1F5F9;
+  --color-text-dark: #E2E8F0;
+  --color-text-light: #0F172A;
+  --color-muted-dark: #94A3B8;
+  --color-muted-light: #64748B;
+
+  --font-heading: var(--font-heading), sans-serif;
+  --font-body: var(--font-body), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  transition-property: color, background-color;
+  transition-duration: 300ms;
+}
+
+.dark body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+/* Subtle gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #6366F1, #7DD3FC, #C084FC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
