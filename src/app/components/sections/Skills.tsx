@@ -3,7 +3,9 @@
 import React from "react";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ScrollReveal } from "../ui/ScrollReveal";
+import { GlowCard } from "../ui/GlowCard";
 import { skills } from "@/lib/constants";
+import { SqlPlayground } from "../ui/SqlPlayground";
 import { Code2, LayoutDashboard, Shuffle, Wrench, Users2 } from "lucide-react";
 
 const icons: Record<string, React.ReactElement> = {
@@ -33,18 +35,15 @@ export const Skills = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           {skills.map((group) => (
             <ScrollReveal key={group.category} className="h-full">
-              <div className="group h-full relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-                {/* Glow on hover */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-                <div className="flex items-center gap-3 mb-5 relative z-10">
+              <GlowCard className="group h-full p-6 hover:-translate-y-1 duration-300">
+                <div className="flex items-center gap-3 mb-5">
                   <div className={`p-3 rounded-xl ${iconColors[group.category] ?? "bg-slate-100 text-slate-600"}`}>
                     {icons[group.category]}
                   </div>
                   <h3 className="font-bold text-base font-heading">{group.category}</h3>
                 </div>
 
-                <ul className="space-y-2.5 relative z-10">
+                <ul className="space-y-2.5">
                   {group.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-400">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/50 shrink-0" />
@@ -52,10 +51,15 @@ export const Skills = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </GlowCard>
             </ScrollReveal>
           ))}
         </div>
+
+        {/* SQL Data Playground */}
+        <ScrollReveal className="mt-12">
+          <SqlPlayground />
+        </ScrollReveal>
       </div>
     </section>
   );
